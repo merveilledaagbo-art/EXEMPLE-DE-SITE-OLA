@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pâtisserie OLA — Haute Pâtisserie Artisanale & Sur-Mesure</title>
+  <meta name="description" content="Pâtisserie OLA : créations sur-mesure, wedding cakes, gâteaux d'anniversaire, entremets raffinés et box gourmandes faits maison." />
+
+  <!-- Google Fonts : Cormorant Garamond (Titres élégants) & Plus Jakarta Sans (Texte moderne) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF6F0',
+            cream: '#F3ECE2',
+            cocoa: '#2C1810',
+            espresso: '#1E100A',
+            caramel: '#C88D55',
+            gold: '#D4A373',
+            blush: '#EBDCD0',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 20px 50px -15px rgba(44, 24, 16, 0.12)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Animations douces à l'apparition */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Effet de filtre galerie */
+    .portfolio-card {
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+    .portfolio-card.hidden-card {
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-ivory text-cocoa font-sans antialiased selection:bg-caramel selection:text-white">
+
+  <!-- ==================== 1. EN-TÊTE (NAVBAR) ==================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-ivory/90 backdrop-blur-md border-b border-cocoa/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Logo OLA (Texte + Monogramme SVG : remplaçable par une balise <img>) -->
+        <a href="#accueil" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-full bg-cocoa text-ivory flex items-center justify-center font-serif text-xl font-bold tracking-wider group-hover:bg-caramel transition-colors">
+            O
+          </div>
+          <div class="leading-tight">
+            <span class="block font-serif text-2xl font-bold tracking-widest text-cocoa">OLA</span>
+            <span class="block text-[10px] uppercase tracking-[0.25em] text-caramel font-semibold">Pâtisserie Fine</span>
+          </div>
+        </a>
+
+        <!-- Navigation Desktop -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-cocoa/80">
+          <a href="#accueil" class="hover:text-caramel transition-colors">Accueil</a>
+          <a href="#apropos" class="hover:text-caramel transition-colors">À propos</a>
+          <a href="#creations" class="hover:text-caramel transition-colors">Nos Créations</a>
+          <a href="#temoignages" class="hover:text-caramel transition-colors">Avis Clients</a>
+          <a href="#contact" class="hover:text-caramel transition-colors">Contact</a>
+        </nav>
+
+        <!-- Bouton CTA Principal + Menu Mobile -->
+        <div class="flex items-center gap-3">
+          <a href="#contact" class="hidden sm:inline-flex items-center gap-2 bg-cocoa text-ivory px-5 py-2.5 rounded-full text-sm font-medium hover:bg-caramel transition-all duration-300 shadow-sm hover:shadow-md">
+            <span>Commander</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+
+          <!-- Bouton Hamburger Mobile -->
+          <button id="menu-toggle" aria-label="Ouvrir le menu" class="md:hidden p-2 rounded-lg text-cocoa hover:bg-cream transition-colors">
+            <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Déroulant -->
+    <div id="mobile-menu" class="hidden md:hidden bg-ivory border-t border-cocoa/10 px-4 py-6 space-y-4">
+      <a href="#accueil" class="mobile-link block text-base font-medium text-cocoa hover:text-caramel">Accueil</a>
+      <a href="#apropos" class="mobile-link block text-base font-medium text-cocoa hover:text-caramel">À propos</a>
+      <a href="#creations" class="mobile-link block text-base font-medium text-cocoa hover:text-caramel">Nos Créations</a>
+      <a href="#temoignages" class="mobile-link block text-base font-medium text-cocoa hover:text-caramel">Avis Clients</a>
+      <a href="#contact" class="mobile-link block text-base font-medium text-cocoa hover:text-caramel">Contact</a>
+      <a href="#contact" class="mobile-link block w-full text-center bg-cocoa text-ivory py-3 rounded-full font-medium hover:bg-caramel transition-colors">
+        Passer commande
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 2. SECTION HÉRO ==================== -->
+    <section id="accueil" class="pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+
+          <!-- Texte Héro -->
+          <div class="lg:col-span-6 space-y-7">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blush/60 border border-caramel/20 text-xs font-semibold uppercase tracking-widest text-cocoa">
+              <span class="w-2 h-2 rounded-full bg-caramel"></span>
+              Atelier Artisanal • Fait Maison
+            </div>
+
+            <h1 class="font-serif text-5xl sm:text-6xl lg:text-[4.25rem] font-semibold leading-[1.08] text-cocoa">
+              L'art de la <span class="italic text-caramel">gourmandise</span> sur-mesure.
+            </h1>
+
+            <p class="text-base sm:text-lg text-cocoa/75 leading-relaxed max-w-xl">
+              Chez <strong class="text-cocoa font-semibold">OLA</strong>, chaque gâteau raconte une histoire. Des wedding cakes sculptés aux entremets délicats, nous transformons vos célébrations en souvenirs inoubliables.
+            </p>
+
+            <!-- Appels à l'action (CTA) -->
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#creations" class="inline-flex items-center justify-center gap-2 bg-cocoa text-ivory px-7 py-3.5 rounded-full font-medium hover:bg-caramel transition-all duration-300 shadow-soft">
+                Découvrir nos créations
+              </a>
+              <a href="#contact" class="inline-flex items-center justify-center gap-2 bg-transparent border border-cocoa/30 text-cocoa px-7 py-3.5 rounded-full font-medium hover:border-caramel hover:text-caramel transition-colors">
+                Demander un devis
+              </a>
+            </div>
+
+            <!-- Chiffres rapides -->
+            <div class="grid grid-cols-3 gap-6 pt-6 border-t border-cocoa/10 max-w-lg">
+              <div>
+                <p class="font-serif text-3xl font-bold text-cocoa">500+</p>
+                <p class="text-xs text-cocoa/65 mt-0.5">Gâteaux sur-mesure</p>
+              </div>
+              <div>
+                <p class="font-serif text-3xl font-bold text-cocoa">100%</p>
+                <p class="text-xs text-cocoa/65 mt-0.5">Ingrédients frais</p>
+              </div>
+              <div>
+                <p class="font-serif text-3xl font-bold text-cocoa">4.9/5</p>
+                <p class="text-xs text-cocoa/65 mt-0.5">Satisfaction client</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visuel Fort Héro -->
+          <div class="lg:col-span-6 relative">
+            <div class="relative rounded-[2rem] overflow-hidden shadow-soft aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5] max-h-[600px] mx-auto">
+              <!-- IMAGE TEMPORAIRE : À remplacer par la photo phare de ta pâtisserie -->
+              <img
+                src="https://images.unsplash.com/photo-1594046242778-99efad4832a9?auto=format&fit=crop&w=1200&q=80"
+                alt="Gâteau signature Pâtisserie OLA décoré de fruits rouges frais"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-espresso/40 via-transparent to-transparent"></div>
+            </div>
+
+            <!-- Carte flottante décorative -->
+            <div class="hidden sm:flex items-center gap-4 bg-ivory/95 backdrop-blur-md p-4 rounded-2xl shadow-soft border border-cocoa/10 absolute -bottom-6 -left-6 max-w-xs">
+              <div class="w-12 h-12 rounded-xl bg-blush flex items-center justify-center text-caramel shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                </svg>
+              </div>
+              <div>
+                <p class="font-serif text-lg font-bold text-cocoa leading-tight">Sur-mesure & Événements</p>
+                <p class="text-xs text-cocoa/70 mt-0.5">Mariages, baptêmes, anniversaires</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. À PROPOS ==================== -->
+    <section id="apropos" class="py-20 bg-cream/70 border-y border-cocoa/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-center reveal">
+
+          <!-- Photo Atelier / Cheffe -->
+          <div class="lg:col-span-5">
+            <div class="relative rounded-3xl overflow-hidden shadow-soft aspect-[4/5]">
+              <!-- IMAGE TEMPORAIRE : À remplacer par une photo de l'atelier ou de la cheffe OLA -->
+              <img
+                src="https://images.unsplash.com/photo-1649773289945-93a96051fd18?auto=format&fit=crop&w=1000&q=80"
+                alt="Cheffe pâtissière OLA décorant un gâteau à la main"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+
+          <!-- Texte Histoire & Valeurs -->
+          <div class="lg:col-span-7 space-y-6">
+            <span class="text-xs font-semibold uppercase tracking-[0.25em] text-caramel">Notre Histoire</span>
+            <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-cocoa leading-tight">
+              Une passion sucrée née du souci du détail.
+            </h2>
+            <p class="text-cocoa/80 leading-relaxed">
+              Fondée par la Cheffe <strong class="text-cocoa">Ola</strong>, notre maison marie les techniques de la pâtisserie française aux saveurs riches et authentiques de notre terroir. Chaque biscuit est cuit à la commande, chaque crème est montée avec des gousses de vanille naturelles et du chocolat pur beurre de cacao.
+            </p>
+            <p class="text-cocoa/80 leading-relaxed">
+              Notre promesse : des créations aussi spectaculaires pour les yeux que légères et équilibrées en bouche, peu sucrées et sans arômes artificiels.
+            </p>
+
+            <!-- 3 Piliers -->
+            <div class="grid sm:grid-cols-3 gap-5 pt-4">
+              <div class="bg-ivory p-5 rounded-2xl border border-cocoa/10">
+                <span class="font-serif text-2xl font-bold text-caramel">01.</span>
+                <h3 class="font-semibold text-cocoa mt-1">Ingrédients Nobles</h3>
+                <p class="text-xs text-cocoa/70 mt-1.5 leading-relaxed">Beurre frais, fruits de saison, praliné maison et cacao d'exception.</p>
+              </div>
+              <div class="bg-ivory p-5 rounded-2xl border border-cocoa/10">
+                <span class="font-serif text-2xl font-bold text-caramel">02.</span>
+                <h3 class="font-semibold text-cocoa mt-1">Design Sur-Mesure</h3>
+                <p class="text-xs text-cocoa/70 mt-1.5 leading-relaxed">Couleurs, thèmes et saveurs pensés selon votre événement.</p>
+              </div>
+              <div class="bg-ivory p-5 rounded-2xl border border-cocoa/10">
+                <span class="font-serif text-2xl font-bold text-caramel">03.</span>
+                <h3 class="font-semibold text-cocoa mt-1">Fraîcheur Absolue</h3>
+                <p class="text-xs text-cocoa/70 mt-1.5 leading-relaxed">Préparés à la main 24h avant votre dégustation.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. GALERIE / RÉALISATIONS ==================== -->
+    <section id="creations" class="py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- En-tête de section + Filtres -->
+        <div class="text-center max-w-2xl mx-auto space-y-4 reveal">
+          <span class="text-xs font-semibold uppercase tracking-[0.25em] text-caramel">Portfolio & Catalogue</span>
+          <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-cocoa">Nos Créations Signatures</h2>
+          <p class="text-cocoa/75 text-sm sm:text-base">
+            Explorez nos réalisations par catégorie et cliquez sur une création pour l'admirer en grand ou commander un modèle similaire.
+          </p>
+        </div>
+
+        <!-- Boutons de Filtre -->
+        <div id="filter-buttons" class="flex flex-wrap justify-center gap-2.5 mt-10 mb-12 reveal">
+          <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-medium bg-cocoa text-ivory transition-all">
+            Toutes les créations
+          </button>
+          <button data-filter="wedding" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-cream text-cocoa hover:bg-blush transition-all">
+            Wedding Cakes
+          </button>
+          <button data-filter="anniversaire" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-cream text-cocoa hover:bg-blush transition-all">
+            Anniversaires
+          </button>
+          <button data-filter="entremets" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-cream text-cocoa hover:bg-blush transition-all">
+            Entremets & Tartes
+          </button>
+          <button data-filter="box" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-cream text-cocoa hover:bg-blush transition-all">
+            Box & Mignardises
+          </button>
+        </div>
+
+        <!-- Grille des Réalisations -->
+        <div id="portfolio-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+          <!-- Création 1 -->
+          <article class="portfolio-card group bg-white rounded-3xl overflow-hidden border border-cocoa/10 shadow-sm hover:shadow-soft transition-all duration-300" data-category="wedding">
+            <div class="relative aspect-[4/3] overflow-hidden cursor-pointer" onclick="openLightbox(this)">
+              <!-- IMAGE TEMPORAIRE -->
+              <img src="https://images.unsplash.com/photo-1623428454614-abaf00244e52?auto=format&fit=crop&w=900&q=80" alt="Wedding Cake Floralia à trois étages" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-4 left-4 bg-ivory/90 backdrop-blur-sm text-cocoa text-xs font-semibold px-3 py-1 rounded-full">Wedding Cake</span>
+            </div>
+            <div class="p-6 space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-serif text-2xl font-semibold text-cocoa">Pièce Montée Floralia</h3>
+                <span class="text-sm font-semibold text-caramel whitespace-nowrap">Sur devis</span>
+              </div>
+              <p class="text-sm text-cocoa/70 leading-relaxed">
+                Trois étages de génoise vanille bourbon, insert compotée de fraises et crème mascarpone légère, ornée de fleurs fraîches.
+              </p>
+              <button onclick="selectProduct('Pièce Montée Floralia')" class="w-full mt-2 py-2.5 rounded-xl bg-cream text-cocoa text-sm font-semibold hover:bg-cocoa hover:text-ivory transition-colors">
+                Commander ce style →
+              </button>
+            </div>
+          </article>
+
+          <!-- Création 2 -->
+          <article class="portfolio-card group bg-white rounded-3xl overflow-hidden border border-cocoa/10 shadow-sm hover:shadow-soft transition-all duration-300" data-category="anniversaire">
+            <div class="relative aspect-[4/3] overflow-hidden cursor-pointer" onclick="openLightbox(this)">
+              <!-- IMAGE TEMPORAIRE -->
+              <img src="https://images.unsplash.com/photo-1572897305554-9b38c937edba?auto=format&fit=crop&w=900&q=80" alt="Layer Cake Chocolat Intense" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-4 left-4 bg-ivory/90 backdrop-blur-sm text-cocoa text-xs font-semibold px-3 py-1 rounded-full">Anniversaire</span>
+            </div>
+            <div class="p-6 space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-serif text-2xl font-semibold text-cocoa">Délice Cacao & Café</h3>
+                <span class="text-sm font-semibold text-caramel whitespace-nowrap">Dès 25 000 FCFA</span>
+              </div>
+              <p class="text-sm text-cocoa/70 leading-relaxed">
+                Biscuit moelleux au cacao noir, ganache montée infusée au café torréfié et fin crumble noisette caramélisée.
+              </p>
+              <button onclick="selectProduct('Délice Cacao & Café')" class="w-full mt-2 py-2.5 rounded-xl bg-cream text-cocoa text-sm font-semibold hover:bg-cocoa hover:text-ivory transition-colors">
+                Commander ce style →
+              </button>
+            </div>
+          </article>
+
+          <!-- Création 3 -->
+          <article class="portfolio-card group bg-white rounded-3xl overflow-hidden border border-cocoa/10 shadow-sm hover:shadow-soft transition-all duration-300" data-category="entremets">
+            <div class="relative aspect-[4/3] overflow-hidden cursor-pointer" onclick="openLightbox(this)">
+              <!-- IMAGE TEMPORAIRE -->
+              <img src="https://images.unsplash.com/photo-1746003262617-6034c98b90d0?auto=format&fit=crop&w=900&q=80" alt="Tarte Signature aux Baies Fraîches" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-4 left-4 bg-ivory/90 backdrop-blur-sm text-cocoa text-xs font-semibold px-3 py-1 rounded-full">Entremets & Tartes</span>
+            </div>
+            <div class="p-6 space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-serif text-2xl font-semibold text-cocoa">Tarte Fine aux Baies</h3>
+                <span class="text-sm font-semibold text-caramel whitespace-nowrap">Dès 18 000 FCFA</span>
+              </div>
+              <p class="text-sm text-cocoa/70 leading-relaxed">
+                Pâte sucrée croustillante aux amandes, crème diplomate à la vanille et couronne généreuse de fruits rouges frais.
+              </p>
+              <button onclick="selectProduct('Tarte Fine aux Baies')" class="w-full mt-2 py-2.5 rounded-xl bg-cream text-cocoa text-sm font-semibold hover:bg-cocoa hover:text-ivory transition-colors">
+                Commander ce style →
+              </button>
+            </div>
+          </article>
+
+          <!-- Création 4 -->
+          <article class="portfolio-card group bg-white rounded-3xl overflow-hidden border border-cocoa/10 shadow-sm hover:shadow-soft transition-all duration-300" data-category="box">
+            <div class="relative aspect-[4/3] overflow-hidden cursor-pointer" onclick="openLightbox(this)">
+              <!-- IMAGE TEMPORAIRE -->
+              <img src="https://images.unsplash.com/photo-1766634001820-24a6f1a85fb6?auto=format&fit=crop&w=900&q=80" alt="Box Macarons et Mignardises" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-4 left-4 bg-ivory/90 backdrop-blur-sm text-cocoa text-xs font-semibold px-3 py-1 rounded-full">Box & Mignardises</span>
+            </div>
+            <div class="p-6 space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-serif text-2xl font-semibold text-cocoa">Coffret Douceurs OLA</h3>
+                <span class="text-sm font-semibold text-caramel whitespace-nowrap">Dès 15 000 FCFA</span>
+              </div>
+              <p class="text-sm text-cocoa/70 leading-relaxed">
+                Assortiment de 12 macarons artisanaux (pistache, framboise, caramel salé) et bouchées sucrées pour offrir ou partager.
+              </p>
+              <button onclick="selectProduct('Coffret Douceurs OLA')" class="w-full mt-2 py-2.5 rounded-xl bg-cream text-cocoa text-sm font-semibold hover:bg-cocoa hover:text-ivory transition-colors">
+                Commander ce style →
+              </button>
+            </div>
+          </article>
+
+          <!-- Création 5 -->
+          <article class="portfolio-card group bg-white rounded-3xl overflow-hidden border border-cocoa/10 shadow-sm hover:shadow-soft transition-all duration-300" data-category="entremets">
+            <div class="relative aspect-[4/3] overflow-hidden cursor-pointer" onclick="openLightbox(this)">
+              <!-- IMAGE TEMPORAIRE -->
+              <img src="https://images.unsplash.com/photo-1642589077626-95702d0b9322?auto=format&fit=crop&w=900&q=80" alt="Entremet Velours Chocolat" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-4 left-4 bg-ivory/90 backdrop-blur-sm text-cocoa text-xs font-semibold px-3 py-1 rounded-full">Entremets & Tartes</span>
+            </div>
+            <div class="p-6 space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-serif text-2xl font-semibold text-cocoa">Velours Chocolat 70%</h3>
+                <span class="text-sm font-semibold text-caramel whitespace-nowrap">Dès 20 000 FCFA</span>
+              </div>
+              <p class="text-sm text-cocoa/70 leading-relaxed">
+                Mousse aérienne au chocolat noir, crémeux caramel beurre salé et chantilly mascarpone légère. Un grand classique revisité.
+              </p>
+              <button onclick="selectProduct('Velours Chocolat 70%')" class="w-full mt-2 py-2.5 rounded-xl bg-cream text-cocoa text-sm font-semibold hover:bg-cocoa hover:text-ivory transition-colors">
+                Commander ce style →
+              </button>
+            </div>
+          </article>
+
+          <!-- Création 6 -->
+          <article class="portfolio-card group bg-white rounded-3xl overflow-hidden border border-cocoa/10 shadow-sm hover:shadow-soft transition-all duration-300" data-category="box">
+            <div class="relative aspect-[4/3] overflow-hidden cursor-pointer" onclick="openLightbox(this)">
+              <!-- IMAGE TEMPORAIRE -->
+              <img src="https://images.unsplash.com/photo-1670819916757-e8d5935a6c65?auto=format&fit=crop&w=900&q=80" alt="Plateau de mini tartelettes aux fruits" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-4 left-4 bg-ivory/90 backdrop-blur-sm text-cocoa text-xs font-semibold px-3 py-1 rounded-full">Box & Mignardises</span>
+            </div>
+            <div class="p-6 space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-serif text-2xl font-semibold text-cocoa">Plateau Cocktail & Événements</h3>
+                <span class="text-sm font-semibold text-caramel whitespace-nowrap">Dès 30 000 FCFA</span>
+              </div>
+              <p class="text-sm text-cocoa/70 leading-relaxed">
+                Assortiment de 24 mini-tartelettes fruitées, choux craquelins et verrines sucrées idéal pour séminaires et réceptions.
+              </p>
+              <button onclick="selectProduct('Plateau Cocktail & Événements')" class="w-full mt-2 py-2.5 rounded-xl bg-cream text-cocoa text-sm font-semibold hover:bg-cocoa hover:text-ivory transition-colors">
+                Commander ce style →
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. COMMENT COMMANDER (3 ÉTAPES) ==================== -->
+    <section class="py-16 bg-cocoa text-ivory">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-xl mx-auto mb-12 reveal">
+          <span class="text-xs font-semibold uppercase tracking-[0.25em] text-gold">Simplicité & Accompagnement</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold mt-2">Commander en 3 étapes simples</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 reveal">
+          <div class="bg-ivory/5 border border-ivory/10 rounded-2xl p-7">
+            <span class="inline-block font-serif text-4xl font-bold text-gold mb-3">1</span>
+            <h3 class="text-lg font-semibold mb-2">Choisissez votre création</h3>
+            <p class="text-sm text-ivory/75 leading-relaxed">Parcourez notre portfolio ou envoyez-nous votre image d'inspiration ainsi que le nombre de parts souhaité.</p>
+          </div>
+          <div class="bg-ivory/5 border border-ivory/10 rounded-2xl p-7">
+            <span class="inline-block font-serif text-4xl font-bold text-gold mb-3">2</span>
+            <h3 class="text-lg font-semibold mb-2">Personnalisez les saveurs</h3>
+            <p class="text-sm text-ivory/75 leading-relaxed">Nous définissons ensemble les parfums, le design et validons la commande (48h minimum à l'avance, 2 semaines pour les mariages).</p>
+          </div>
+          <div class="bg-ivory/5 border border-ivory/10 rounded-2xl p-7">
+            <span class="inline-block font-serif text-4xl font-bold text-gold mb-3">3</span>
+            <h3 class="text-lg font-semibold mb-2">Retrait ou Livraison</h3>
+            <p class="text-sm text-ivory/75 leading-relaxed">Récupérez votre gâteau à l'atelier ou profitez de notre livraison réfrigérée directement sur le lieu de votre événement.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. PREUVE SOCIALE (TÉMOIGNAGES) ==================== -->
+    <section id="temoignages" class="py-20 bg-cream/60 border-b border-cocoa/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <span class="text-xs font-semibold uppercase tracking-[0.25em] text-caramel">Ils nous ont fait confiance</span>
+          <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-cocoa mt-2">Des moments inoubliables</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 reveal">
+          <div class="bg-ivory p-8 rounded-3xl border border-cocoa/10 shadow-sm space-y-4">
+            <div class="flex text-caramel text-sm">★★★★★</div>
+            <p class="text-sm text-cocoa/80 italic leading-relaxed">
+              « Notre wedding cake a ébloui tous nos invités ! Non seulement il était sublime avec les fleurs fraîches, mais la génoise vanille-fraise était incroyablement légère. Merci OLA ! »
+            </p>
+            <div class="pt-2 border-t border-cocoa/10">
+              <p class="font-semibold text-cocoa text-sm">Nadia & Marc A.</p>
+              <p class="text-xs text-cocoa/60">Mariage — Cotonou</p>
+            </div>
+          </div>
+
+          <div class="bg-ivory p-8 rounded-3xl border border-cocoa/10 shadow-sm space-y-4">
+            <div class="flex text-caramel text-sm">★★★★★</div>
+            <p class="text-sm text-cocoa/80 italic leading-relaxed">
+              « J'ai commandé le gâteau chocolat-café pour les 30 ans de mon frère et une box de macarons. Finition impeccable, pas trop sucré, exactement ce qu'on espérait. »
+            </p>
+            <div class="pt-2 border-t border-cocoa/10">
+              <p class="font-semibold text-cocoa text-sm">Kévin D.</p>
+              <p class="text-xs text-cocoa/60">Anniversaire</p>
+            </div>
+          </div>
+
+          <div class="bg-ivory p-8 rounded-3xl border border-cocoa/10 shadow-sm space-y-4">
+            <div class="flex text-caramel text-sm">★★★★★</div>
+            <p class="text-sm text-cocoa/80 italic leading-relaxed">
+              « Pour nos séminaires d'entreprise, OLA reste notre référence. Les plateaux de mini-tartelettes arrivent toujours à l'heure et disparaissent en quelques minutes ! »
+            </p>
+            <div class="pt-2 border-t border-cocoa/10">
+              <p class="font-semibold text-cocoa text-sm">Clarisse H.</p>
+              <p class="text-xs text-cocoa/60">Événement d'entreprise</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. CONTACT & INFOS PRATIQUES ==================== -->
+    <section id="contact" class="py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-start reveal">
+
+          <!-- Infos Pratiques + WhatsApp Direct -->
+          <div class="lg:col-span-5 space-y-8">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-[0.25em] text-caramel">Contact & Devis</span>
+              <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-cocoa mt-2 leading-tight">
+                Parlons de votre prochain gâteau.
+              </h2>
+              <p class="text-cocoa/75 mt-4 leading-relaxed text-sm sm:text-base">
+                Une question, une envie gourmande ou un grand événement à préparer ? Écrivez-nous via le formulaire ou directement sur WhatsApp pour une réponse rapide.
+              </p>
+            </div>
+
+            <!-- Bouton WhatsApp Direct (À personnaliser avec le vrai numéro) -->
+            <a
+              href="https://wa.me/2290100000000?text=Bonjour%20P%C3%A2tisserie%20OLA%2C%20je%20souhaite%20avoir%20des%20informations%20pour%20une%20commande."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-3 bg-[#25D366] text-white px-6 py-4 rounded-2xl font-semibold shadow-sm hover:opacity-95 transition-opacity w-full sm:w-auto justify-center"
+            >
+              <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-.984-.328-1.688-.641-2.969-1.281-4.906-4.297-5.047-4.484-.141-.203-1.203-1.609-1.203-3.063 0-1.453.766-2.172 1.031-2.469.266-.297.578-.375.781-.375.188 0 .391.016.563.016.172 0 .422-.063.656.516.25.594.844 2.063.922 2.219.078.156.125.344.031.547-.109.203-.156.328-.313.5-.156.172-.328.391-.469.531-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.125.688-.078.188-.203.797-.938 1.016-1.25.219-.313.422-.266.719-.156.297.109 1.875.891 2.203 1.047.328.156.547.234.625.375.078.141.078.813-.172 1.516z"/>
+              </svg>
+              <span>Commander sur WhatsApp</span>
+            </a>
+
+            <!-- Coordonnées -->
+            <div class="space-y-4 pt-2 text-sm text-cocoa/80">
+              <div class="flex items-start gap-3">
+                <span class="text-caramel font-bold">📍</span>
+                <div>
+                  <p class="font-semibold text-cocoa">Atelier & Boutique OLA</p>
+                  <p>Quartier Haie Vive, Cotonou, Bénin</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="text-caramel font-bold">🕒</span>
+                <div>
+                  <p class="font-semibold text-cocoa">Horaires d'ouverture</p>
+                  <p>Mardi au Samedi : 09h00 – 19h30 | Dimanche : 10h00 – 16h00</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="text-caramel font-bold">📞</span>
+                <div>
+                  <p class="font-semibold text-cocoa">Téléphone & Email</p>
+                  <p>+229 01 00 00 00 00 • bonjour@patisserie-ola.com</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formulaire de Demande de Devis -->
+          <div class="lg:col-span-7 bg-white p-7 sm:p-10 rounded-3xl border border-cocoa/10 shadow-soft">
+            <h3 class="font-serif text-2xl font-semibold text-cocoa mb-6">Formulaire de commande / devis</h3>
+
+            <form id="order-form" class="space-y-5">
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="name" class="block text-xs font-semibold uppercase tracking-wider text-cocoa/70 mb-2">Nom complet *</label>
+                  <input type="text" id="name" required placeholder="Ex : Aïcha K." class="w-full px-4 py-3 rounded-xl bg-ivory border border-cocoa/15 focus:outline-none focus:border-caramel text-sm" />
+                </div>
+                <div>
+                  <label for="phone" class="block text-xs font-semibold uppercase tracking-wider text-cocoa/70 mb-2">Téléphone / WhatsApp *</label>
+                  <input type="tel" id="phone" required placeholder="Ex : +229 01 ..." class="w-full px-4 py-3 rounded-xl bg-ivory border border-cocoa/15 focus:outline-none focus:border-caramel text-sm" />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="category" class="block text-xs font-semibold uppercase tracking-wider text-cocoa/70 mb-2">Type de création</label>
+                  <select id="category" class="w-full px-4 py-3 rounded-xl bg-ivory border border-cocoa/15 focus:outline-none focus:border-caramel text-sm">
+                    <option value="Gâteau d'anniversaire">Gâteau d'anniversaire</option>
+                    <option value="Wedding Cake / Mariage">Wedding Cake / Mariage</option>
+                    <option value="Entremets / Tarte">Entremets / Tarte</option>
+                    <option value="Box & Mignardises">Box & Mignardises</option>
+                    <option value="Événement d'entreprise">Événement d'entreprise</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="event-date" class="block text-xs font-semibold uppercase tracking-wider text-cocoa/70 mb-2">Date souhaitée</label>
+                  <input type="date" id="event-date" class="w-full px-4 py-3 rounded-xl bg-ivory border border-cocoa/15 focus:outline-none focus:border-caramel text-sm" />
+                </div>
+              </div>
+
+              <div>
+                <label for="message" class="block text-xs font-semibold uppercase tracking-wider text-cocoa/70 mb-2">Détails de votre envie *</label>
+                <textarea id="message" rows="4" required placeholder="Nombre de parts, saveurs préférées, thème ou couleurs souhaitées..." class="w-full px-4 py-3 rounded-xl bg-ivory border border-cocoa/15 focus:outline-none focus:border-caramel text-sm"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-4 rounded-xl bg-cocoa text-ivory font-semibold hover:bg-caramel transition-colors shadow-sm">
+                Envoyer ma demande
+              </button>
+            </form>
+
+            <!-- Message de confirmation affiché après soumission -->
+            <div id="form-feedback" class="hidden mt-5 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm space-y-2">
+              <p class="font-semibold">✨ Merci ! Votre demande a bien été préparée.</p>
+              <p class="text-xs">Vous pouvez aussi l'envoyer instantanément sur notre WhatsApp en cliquant ci-dessous :</p>
+              <a id="whatsapp-prefill-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-block font-semibold underline text-emerald-800">
+                Ouvrir dans WhatsApp →
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 8. PIED DE PAGE (FOOTER) ==================== -->
+  <footer class="bg-espresso text-ivory/80 py-12 border-t border-ivory/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="text-center md:text-left">
+          <span class="font-serif text-2xl font-bold tracking-widest text-ivory">OLA</span>
+          <p class="text-xs text-ivory/60 mt-1">Haute Pâtisserie Artisanale & Sur-Mesure</p>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-6 text-xs">
+          <a href="#accueil" class="hover:text-gold transition-colors">Accueil</a>
+          <a href="#apropos" class="hover:text-gold transition-colors">À propos</a>
+          <a href="#creations" class="hover:text-gold transition-colors">Créations</a>
+          <a href="#contact" class="hover:text-gold transition-colors">Contact</a>
+        </div>
+
+        <!-- Liens Réseaux Sociaux -->
+        <div class="flex items-center gap-4 text-xs">
+          <a href="#" class="px-3 py-1.5 rounded-full border border-ivory/20 hover:border-gold hover:text-gold transition-colors">Instagram</a>
+          <a href="#" class="px-3 py-1.5 rounded-full border border-ivory/20 hover:border-gold hover:text-gold transition-colors">TikTok</a>
+          <a href="#" class="px-3 py-1.5 rounded-full border border-ivory/20 hover:border-gold hover:text-gold transition-colors">Facebook</a>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-ivory/10 text-center text-xs text-ivory/50">
+        © 2026 Pâtisserie OLA. Tous droits réservés.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== LIGHTBOX (APERÇU PHOTO EN GRAND) ==================== -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden bg-espresso/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox()">
+    <button aria-label="Fermer l'aperçu" class="absolute top-6 right-6 text-white text-3xl hover:text-gold">&times;</button>
+    <img id="lightbox-img" src="" alt="Aperçu création" class="max-h-[85vh] max-w-full rounded-2xl shadow-2xl" onclick="event.stopPropagation()" />
+  </div>
+
+  <!-- ==================== SCRIPTS JAVASCRIPT ==================== -->
+  <script>
+    // 1. Menu Mobile
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    function toggleMenu() {
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+    }
+
+    menuToggle.addEventListener('click', toggleMenu);
+    mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
+
+    // 2. Filtres du Portfolio
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.portfolio-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Style du bouton actif
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-cocoa', 'text-ivory', 'active');
+          b.classList.add('bg-cream', 'text-cocoa');
+        });
+        btn.classList.add('bg-cocoa', 'text-ivory', 'active');
+        btn.classList.remove('bg-cream', 'text-cocoa');
+
+        const filterValue = btn.getAttribute('data-filter');
+
+        cards.forEach(card => {
+          const cardCategory = card.getAttribute('data-category');
+          if (filterValue === 'all' || cardCategory === filterValue) {
+            card.classList.remove('hidden-card');
+          } else {
+            card.classList.add('hidden-card');
+          }
+        });
+      });
+    });
+
+    // 3. Pré-remplir le formulaire au clic sur "Commander ce style"
+    function selectProduct(productName) {
+      const messageField = document.getElementById('message');
+      messageField.value = `Bonjour OLA, je souhaite commander une création inspirée du modèle "${productName}".\nNombre de parts souhaité : \nSaveurs souhaitées : `;
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => messageField.focus(), 600);
+    }
+
+    // 4. Lightbox pour agrandir les photos
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+
+    function openLightbox(container) {
+      const img = container.querySelector('img');
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightbox.classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      lightbox.classList.add('hidden');
+    }
+
+    // 5. Gestion du formulaire + Lien WhatsApp dynamique
+    const orderForm = document.getElementById('order-form');
+    const formFeedback = document.getElementById('form-feedback');
+    const whatsappLink = document.getElementById('whatsapp-prefill-link');
+
+    // REMPLACEZ CE NUMÉRO PAR LE VÔTRE (format international sans + ni espaces)
+    const WHATSAPP_NUMBER = '2290100000000';
+
+    orderForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const phone = document.getElementById('phone').value;
+      const category = document.getElementById('category').value;
+      const date = document.getElementById('event-date').value || 'Non précisée';
+      const message = document.getElementById('message').value;
+
+      const text = `Bonjour Pâtisserie OLA !%0A*Nouvelle demande de devis*%0A- Nom : ${encodeURIComponent(name)}%0A- Tél : ${encodeURIComponent(phone)}%0A- Type : ${encodeURIComponent(category)}%0A- Date : ${encodeURIComponent(date)}%0A- Détails : ${encodeURIComponent(message)}`;
+
+      whatsappLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
+      formFeedback.classList.remove('hidden');
+      orderForm.reset();
+    });
+
+    // 6. Animations d'apparition au défilement
+    const revealElements = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealElements.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
